@@ -18,7 +18,7 @@ export function MobileScreenshots({
       </p>
       <div className="relative mt-6 sm:mt-8">
         <div
-          className="pointer-events-none absolute -left-20 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[80px] md:block"
+          className="pointer-events-none absolute -left-20 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full bg-cobalt-500/15 blur-[80px] md:block"
           aria-hidden
         />
         <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-6 sm:px-0 md:gap-8 [&::-webkit-scrollbar]:hidden">

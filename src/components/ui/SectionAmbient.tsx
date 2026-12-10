@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 
-type Tone = "cyan" | "orange" | "lime" | "neutral";
+type Tone = "cyan" | "cobalt" | "lime" | "neutral";
 
 const tones: Record<Tone, string> = {
   cyan: "from-accent/[0.07] via-transparent to-transparent",
-  orange: "from-orange-500/[0.08] via-transparent to-transparent",
+  cobalt: "from-cobalt-500/[0.08] via-transparent to-transparent",
   lime: "from-lime/[0.06] via-transparent to-transparent",
   neutral: "from-white/[0.03] via-transparent to-transparent",
 };

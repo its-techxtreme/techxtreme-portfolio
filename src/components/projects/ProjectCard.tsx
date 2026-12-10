@@ -12,9 +12,9 @@ function tagClass(tag: string) {
 
 function logoCardBg(slug: string) {
   if (slug === "study-notes") {
-    return "bg-gradient-to-br from-[#1e3a5f] via-[#2563eb] to-[#ea580c] dark:from-[#1c1410] dark:via-[#292018] dark:to-bg-2";
+    return "bg-gradient-to-br from-[#0e2a5f] via-[#2450c4] to-[#0047ab] dark:from-[#101725] dark:via-[#16203a] dark:to-bg-2";
   }
-  return "bg-gradient-to-br from-[#1c1410] to-bg-2";
+  return "bg-gradient-to-br from-[#101725] to-bg-2";
 }
 
 export function BentoCard({ project }: { project: Project }) {
@@ -33,14 +33,14 @@ export function BentoCard({ project }: { project: Project }) {
             className={clsx(
               "flex h-full min-h-[220px] items-center justify-center p-6",
               logoCardBg(project.slug),
-              project.slug === "study-notes" && "shadow-[inset_0_0_80px_-20px_rgba(251,146,60,0.35)]"
+              project.slug === "study-notes" && "shadow-[inset_0_0_80px_-20px_rgba(36,80,196,0.4)]"
             )}
           >
             <div
               className={clsx(
                 "flex items-center justify-center",
                 project.slug === "study-notes"
-                  ? "h-[72%] w-[82%] rounded-2xl bg-gradient-to-br from-[#1e40af]/40 to-[#ea580c]/30 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
+                  ? "h-[72%] w-[82%] rounded-2xl bg-gradient-to-br from-[#0e2a5f]/60 to-[#2450c4]/40 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
                   : "h-[65%] w-[78%]"
               )}
             >
@@ -51,7 +51,7 @@ export function BentoCard({ project }: { project: Project }) {
                   "object-contain transition duration-700 group-hover:scale-105",
                   project.slug === "study-notes"
                     ? "h-full w-full max-h-full max-w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
-                    : "max-h-[58%] max-w-[78%] drop-shadow-[0_8px_40px_rgba(251,146,60,0.35)]"
+                    : "max-h-[58%] max-w-[78%] drop-shadow-[0_8px_40px_rgba(36,80,196,0.4)]"
                 )}
               />
             </div>
@@ -67,7 +67,7 @@ export function BentoCard({ project }: { project: Project }) {
       <span className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-line bg-white/10 text-lg transition group-hover:rotate-[-45deg] group-hover:bg-accent group-hover:text-bg light:bg-white/80 light:text-light-primary light:group-hover:bg-light-accent light:group-hover:text-white">
         ↗
       </span>
-      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-bg via-bg/80 to-transparent p-7 dark:from-bg dark:via-bg/80 light:from-[#0f2433] light:via-[#0f2433]/90 light:to-transparent light:text-white">
+      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-bg via-bg/80 to-transparent p-7 dark:from-bg dark:via-bg/80 light:from-[#0e1114] light:via-[#0e1114]/90 light:to-transparent light:text-white">
         <div className="mb-2 flex flex-wrap gap-2">
           {project.tags.slice(0, 3).map((t) => (
             <span key={t} className={clsx("rounded px-2 py-0.5 font-mono text-[0.7rem] uppercase tracking-wider sm:text-xs", tagClass(t))}>
@@ -111,14 +111,14 @@ export function ProjectTile({ project }: { project: Project }) {
               className={clsx(
                 "flex h-full items-center justify-center p-6",
                 logoCardBg(project.slug),
-                project.slug === "study-notes" && "shadow-[inset_0_0_60px_-16px_rgba(251,146,60,0.25)]"
+                project.slug === "study-notes" && "shadow-[inset_0_0_60px_-16px_rgba(36,80,196,0.3)]"
               )}
             >
               <div
                 className={clsx(
                   "flex items-center justify-center",
                   project.slug === "study-notes"
-                    ? "h-[70%] w-[80%] rounded-2xl bg-gradient-to-br from-[#1e40af]/40 to-[#ea580c]/30 p-4"
+                    ? "h-[70%] w-[80%] rounded-2xl bg-gradient-to-br from-[#0e2a5f]/60 to-[#2450c4]/40 p-4"
                     : "h-[60%] w-[75%]"
                 )}
               >

@@ -155,7 +155,7 @@ export function ProjectDetail() {
               <Reveal className="mt-10">
                 <SkillsMarquee />
               </Reveal>
-              <Reveal className="relative mt-10 overflow-hidden rounded-card border border-orange-500/20 bg-gradient-to-br from-[#1c1410] to-bg-2 p-6 sm:p-8 md:p-12">
+              <Reveal className="relative mt-10 overflow-hidden rounded-card border border-cobalt-500/25 bg-gradient-to-br from-[#101725] to-bg-2 p-6 sm:p-8 md:p-12">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-60"
                   style={{
@@ -169,10 +169,10 @@ export function ProjectDetail() {
                   <img
                     src={assetUrl("/assets/projects/jee-notes-wallah-logo.jpg")}
                     alt="JEE Notes Wallah logo"
-                    className="w-40 shrink-0 drop-shadow-[0_0_30px_rgba(251,146,60,0.25)] md:w-48"
+                    className="w-40 shrink-0 drop-shadow-[0_0_30px_rgba(36,80,196,0.3)] md:w-48"
                   />
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt-400">
                       Notes for Toppers, By Toppers
                     </p>
                     <p className="mt-3 text-muted">

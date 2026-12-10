@@ -90,7 +90,7 @@ export function ParallaxCapsule({ image, children, className }: Props) {
         <div className="absolute inset-0 hidden bg-gradient-to-t dark:block dark:from-[#070708]/65 dark:via-[#070708]/20 dark:to-[#070708]/30" />
 
         {/* Light mode: moderate dark scrim — graphics visible, text readable */}
-        <div className="absolute inset-0 hidden light:block bg-[#0f2433]/10" />
+        <div className="absolute inset-0 hidden light:block bg-[#0e1114]/10" />
         <div
           className="absolute inset-0 hidden light:block"
           style={{
@@ -98,9 +98,9 @@ export function ParallaxCapsule({ image, children, className }: Props) {
               "radial-gradient(ellipse 88% 72% at 50% 38%, rgba(15,36,51,0.22) 0%, rgba(15,36,51,0.08) 50%, transparent 100%)",
           }}
         />
-        <div className="absolute inset-0 hidden bg-gradient-to-t light:block light:from-[#0f2433]/55 light:via-[#0f2433]/20 light:to-transparent" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t light:block light:from-[#0e1114]/55 light:via-[#0e1114]/20 light:to-transparent" />
 
-        <div className="absolute inset-0 ring-1 ring-inset dark:ring-white/[0.08] light:ring-[#2b6f8f]/20" />
+        <div className="absolute inset-0 ring-1 ring-inset dark:ring-white/[0.08] light:ring-[#0047ab]/20" />
       </div>
 
       <div className={CONTENT_CLASS}>{children}</div>

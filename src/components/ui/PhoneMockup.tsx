@@ -98,7 +98,7 @@ export function PhoneMockup({ src, alt, label, className, size = "md", compact }
         className={clsx(
           "relative rounded-[2.4rem] border border-white/15 bg-[#0a0a0c] p-2 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85)]",
           widths[size],
-          size === "lg" && "shadow-[0_0_50px_-10px_rgba(251,146,60,0.35)]"
+          size === "lg" && "shadow-[0_0_50px_-10px_rgba(36,80,196,0.4)]"
         )}
       >
         <PhoneScreen src={url} alt={alt} failed={failed} onError={() => setFailed(true)} compact={compact} />

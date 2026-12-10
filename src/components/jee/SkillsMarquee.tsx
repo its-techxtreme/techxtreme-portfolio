@@ -18,16 +18,16 @@ export function SkillsMarquee({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-orange-500/20 bg-gradient-to-r from-[#1c1410]/80 to-bg-2/80 py-4 ${className}`}
+      className={`overflow-hidden rounded-2xl border border-cobalt-500/25 bg-gradient-to-r from-[#101725]/80 to-bg-2/80 py-4 ${className}`}
     >
       <div className="flex w-max animate-marquee" style={{ animationDuration: "32s" }}>
         {items.map((t, i) => (
           <span
             key={`${t}-${i}`}
-            className="flex items-center whitespace-nowrap px-5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-orange-400/90 md:text-sm"
+            className="flex items-center whitespace-nowrap px-5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-cobalt-300/90 md:text-sm"
           >
             {t}
-            <span className="mx-5 text-orange-500/60" aria-hidden>
+            <span className="mx-5 text-cobalt-400/70" aria-hidden>
               ◆
             </span>
           </span>

@@ -322,7 +322,7 @@ const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
           cx={day.x}
           cy={day.y}
           r={day.marked ? 5 : 3.4}
-          fill={day.marked ? '#ff9f80' : '#a3c8de'}
+          fill={day.marked ? '#7fa3e8' : '#a3c8de'}
         />
       ))}
     </svg>
@@ -1823,11 +1823,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
-  --color-ea-paper: #efe9df;
+  --color-ea-page: var(--paper-100);
+  --color-ea-accent: var(--cobalt-700);
+  --color-ea-ink: var(--paper-950);
+  --color-ea-muted: var(--paper-600);
+  --color-ea-paper: var(--warm-100);
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -2669,11 +2669,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   aspect-ratio: 1;
   margin: -8.5cqw 0 0 -8.5cqw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
+  background: radial-gradient(circle at 35% 30%, #4d7ae8, var(--color-ea-accent) 55%, #00245c);
   box-shadow:
     0 3px 6px rgb(23 20 18 / 0.3),
     inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
-  color: rgb(246 244 240 / 0.9);
+  color: rgb(242 244 245 / 0.9);
   font-size: 7.5cqw;
   font-weight: 900;
   line-height: 1;

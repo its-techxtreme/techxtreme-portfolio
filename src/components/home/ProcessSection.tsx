@@ -38,7 +38,7 @@ export function ProcessSection() {
               }`}
             >
               <span
-                className="pointer-events-none absolute right-2 top-0 z-0 select-none font-display text-[4.5rem] font-bold leading-none text-white/[0.05] sm:right-3 sm:text-[5.5rem] dark:text-white/[0.05] light:text-[#2b6f8f]/[0.12]"
+                className="pointer-events-none absolute right-2 top-0 z-0 select-none font-display text-[4.5rem] font-bold leading-none text-white/[0.05] sm:right-3 sm:text-[5.5rem] dark:text-white/[0.05] light:text-[#0047ab]/[0.12]"
                 aria-hidden
               >
                 {s.step}

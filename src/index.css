@@ -4,53 +4,84 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The site palette. Every surface, border and accent below draws from these steps. */
+:root {
+  /* Cobalt — the one accent, tint to shade */
+  --cobalt-50: #f4f7fd;
+  --cobalt-100: #e8eefb;
+  --cobalt-200: #ccd9f6;
+  --cobalt-300: #a3bcef;
+  --cobalt-400: #6f94e4;
+  --cobalt-500: #456ed3;
+  --cobalt-600: #2450c4;
+  --cobalt-700: #0047ab;
+  --cobalt-800: #003a8c;
+  --cobalt-900: #002e70;
+  --cobalt-950: #001b47;
+
+  /* Cool paper — ivory surfaces down to deep ink */
+  --paper-50: #fafbfb;
+  --paper-100: #f2f4f5;
+  --paper-200: #e6e9eb;
+  --paper-300: #d4d9dd;
+  --paper-400: #a8b0b7;
+  --paper-500: #7b848d;
+  --paper-600: #59616a;
+  --paper-700: #414850;
+  --paper-800: #2c3138;
+  --paper-850: #21252b;
+  --paper-900: #1a1e23;
+  --paper-950: #0e1114;
+
+  /* Warm neutrals — the counterweight for sheets and quiet surfaces */
+  --warm-50: #f7f4ef;
+  --warm-100: #f1ece4;
+  --warm-200: #e5ddd1;
+  --warm-300: #d2c7b5;
+  --warm-400: #ab9e88;
+  --warm-500: #857a66;
+}
+
 @layer base {
   :root,
   html.dark {
-    --theme-bg: #070708;
-    --theme-bg-2: #0f0f12;
-    --theme-bg-3: #16161c;
-    --theme-line: rgba(255, 255, 255, 0.08);
-    --theme-muted: #71717a;
-    --theme-accent: #22d3ee;
-    --theme-accent-2: #67e8f9;
+    --theme-bg: var(--paper-950);
+    --theme-bg-2: var(--paper-900);
+    --theme-bg-3: var(--paper-850);
+    --theme-line: rgba(163, 188, 239, 0.1);
+    --theme-muted: var(--paper-500);
+    --theme-accent: var(--cobalt-400);
+    --theme-accent-2: var(--cobalt-300);
     --theme-hot: #f472b6;
     --theme-lime: #a3e635;
-    --theme-text: #f4f4f5;
-    --theme-text-soft: #d4d4d8;
-    --theme-surface-hover: rgba(255, 255, 255, 0.06);
-    --theme-surface-active: rgba(255, 255, 255, 0.08);
-    --theme-shadow: rgba(0, 0, 0, 0.5);
-    --theme-glass: rgba(255, 255, 255, 0.04);
-    --theme-glass-card: rgba(255, 255, 255, 0.06);
-
-    /* Legacy aliases */
-    --sage-green: #7B9B8C;
-    --dusty-peach: #E8C4A0;
-    --light-blue: #A6C8E1;
-    --off-white: #E8F6FC;
-    --warm-dark-text: #2d3335;
+    --theme-text: var(--paper-50);
+    --theme-text-soft: var(--paper-200);
+    --theme-surface-hover: rgba(163, 188, 239, 0.06);
+    --theme-surface-active: rgba(163, 188, 239, 0.1);
+    --theme-shadow: rgba(2, 6, 16, 0.6);
+    --theme-glass: rgba(163, 188, 239, 0.04);
+    --theme-glass-card: rgba(163, 188, 239, 0.06);
   }
 
   html.light {
-    --theme-bg: #e8f6fc;
-    --theme-bg-2: #ffffff;
-    --theme-bg-3: #faf6f0;
-    --theme-peach: #f5e6d3;
-    --theme-cream: #faf6f0;
-    --theme-card-fade: #0f2433;
-    --theme-line: rgba(100, 150, 185, 0.22);
-    --theme-muted: #3a6078;
-    --theme-accent: #2b6f8f;
-    --theme-accent-2: #4a9ec4;
+    --theme-bg: var(--paper-100);
+    --theme-bg-2: var(--paper-50);
+    --theme-bg-3: var(--warm-50);
+    --theme-peach: var(--warm-200);
+    --theme-cream: var(--warm-50);
+    --theme-card-fade: var(--paper-950);
+    --theme-line: rgba(26, 30, 35, 0.12);
+    --theme-muted: var(--paper-600);
+    --theme-accent: var(--cobalt-700);
+    --theme-accent-2: var(--cobalt-600);
     --theme-hot: #c97b8f;
     --theme-lime: #4a8f3a;
-    --theme-text: #0f2433;
-    --theme-text-soft: #3a6078;
-    --theme-surface-hover: rgba(100, 160, 200, 0.1);
-    --theme-surface-active: rgba(100, 160, 200, 0.16);
-    --theme-shadow: rgba(100, 150, 185, 0.12);
-    --theme-glass: rgba(255, 255, 255, 0.88);
+    --theme-text: var(--paper-950);
+    --theme-text-soft: var(--paper-700);
+    --theme-surface-hover: rgba(0, 71, 171, 0.06);
+    --theme-surface-active: rgba(0, 71, 171, 0.1);
+    --theme-shadow: rgba(14, 17, 20, 0.1);
+    --theme-glass: rgba(250, 251, 251, 0.88);
     --theme-glass-card: rgba(255, 255, 255, 0.92);
   }
   
@@ -97,7 +128,7 @@
   }
   
   html.light .text-gradient {
-    background: linear-gradient(135deg, #1a5f7a, #2b7a9e, #4a9ec4);
+    background: linear-gradient(135deg, #001b47, #0047ab, #456ed3);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -114,8 +145,8 @@
   html.light .grid-bg {
     background-color: var(--theme-bg);
     background-image:
-      linear-gradient(rgba(100, 150, 185, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(100, 150, 185, 0.06) 1px, transparent 1px);
+      linear-gradient(rgba(0, 71, 171, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 71, 171, 0.07) 1px, transparent 1px);
   }
   
   .hero-scan {
