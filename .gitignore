@@ -10,3 +10,10 @@ dist
 
 scripts/viewport-screenshots/
 
+# Design-tool working files — development only, never published
+.stitch/
+design-system/
+assets/stitch assests/
+public/assets/stitch assests/
+STITCH_PROMPTS.md
+

@@ -1,4 +1,4 @@
-/** Rolling subject/skill strip — inspired by Stitch stats marquee (portfolio use only) */
+/** Rolling subject/skill strip for the home page */
 const JEE_SKILLS = [
   "Physics",
   "Chemistry",
