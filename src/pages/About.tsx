@@ -42,6 +42,11 @@ const timeline: {
   },
   { year: "Ongoing", title: "Project Aura", desc: "Local-first voice AI, memory tiers, terminal UI (R&D)." },
   { year: "Client", title: "JEE Notes Wallah", desc: "EdTech mobile app UI + Firebase membership architecture." },
+  { year: "2025–26", title: "NookOS V3", desc: "Browser desktop with draggable windows, widgets and ten-plus apps." },
+  { year: "2025", title: "WebGram", desc: "Instagram-shaped new tab with a live public Bluesky feed." },
+  { year: "2025", title: "New Anime Tab", desc: "Anime new tab with clock, timer and a ten-track music player." },
+  { year: "2026", title: "Receipt!", desc: "Generative-art sketch printed on a Hack Club thermal receipt." },
+  { year: "2024", title: "Aarya Portfolio", desc: "Responsive static portfolio built in plain HTML, CSS and JS." },
 ];
 
 export function About() {
@@ -50,7 +55,7 @@ export function About() {
       <Seo
         title="About"
         path="/about"
-        description="About Techxtreme — product-grade websites, directories, AI platforms, and automation. Stack, process, and shipped timeline."
+        description="About Atharva Chavan — developer and designer building full-stack products, directories, AI platforms and browser tools."
       />
       <Reveal>
         <SectionLabel>About</SectionLabel>
@@ -60,9 +65,9 @@ export function About() {
           <span className="text-gradient">End to end.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">
-          Techxtreme is a digital studio focused on shipped software: custom WordPress themes, SEO directories,
-          lead-gen service sites, and private AI dashboards. Every case study on this site uses real production
-          screenshots — live URLs where the client allows it.
+          I'm Atharva — a developer and designer who takes ideas from first sketch to shipped software: custom
+          themes, SEO directories, lead-gen sites, AI tools and small browser experiments. Every case study uses
+          real screenshots — live URLs where the client allows it.
         </p>
       </Reveal>
 
@@ -73,7 +78,7 @@ export function About() {
           className="rounded-card border border-line"
         />
         <div>
-          <h2 className="font-display text-3xl font-bold">How we work</h2>
+          <h2 className="font-display text-3xl font-bold">How I work</h2>
           <p className="mt-4 text-muted">
             Written updates and async delivery by default. Discovery locks scope and success metrics; design and
             build happen in tight loops with AI-assisted velocity — every deliverable reviewed, tested, and

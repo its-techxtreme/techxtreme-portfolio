@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { useLenis } from "../../hooks/useLenis";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
-import { Preloader } from "./Preloader";
 import { SiteJsonLd } from "../seo/Seo";
 
 export function Layout() {
@@ -18,8 +17,7 @@ export function Layout() {
     <>
       <SiteJsonLd />
       <div className="pointer-events-none fixed inset-0 z-0 grid-bg" aria-hidden />
-      <Preloader />
-      <Navbar />
+      {pathname !== "/" && <Navbar />}
       <div className="min-w-0 overflow-x-hidden">
         <Outlet />
       </div>

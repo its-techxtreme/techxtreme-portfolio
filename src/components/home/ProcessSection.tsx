@@ -18,7 +18,7 @@ export function ProcessSection() {
           image={PANEL_GRAPHICS.process}
           className="px-6 py-12 sm:px-8 md:px-12 md:py-14"
         >
-          <SectionLabel>How we work</SectionLabel>
+          <SectionLabel>How I work</SectionLabel>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
             From brief to
             <br />

@@ -1,12 +1,14 @@
 ﻿/** Canonical production site */
 export const SITE_URL = "https://techxtreme.me";
-export const SITE_NAME = "Techxtreme";
-export const SITE_TAGLINE = "Remote digital studio â€” websites, directories, AI platforms & automation";
+export const SITE_NAME = "Atharva Chavan";
+export const OWNER_NAME = "Atharva Chavan";
+export const SITE_TAGLINE = "Developer & designer — full-stack products, AI tools, considered interfaces";
 export const SITE_DESCRIPTION =
-  "Techxtreme is a remote digital studio building high-converting websites, SEO directories, lead-gen service sites, and private AI / automation platforms for founders worldwide. Shipped work includes London Museums, Virtalent, OutreachOS, Project AP-I, and more.";
+  "Atharva Chavan is a developer and designer building full-stack products, SEO directories, lead-gen sites and private AI / automation platforms. Selected work includes OutreachOS, Project AP-I, London Museums and Project Aura.";
 export const SITE_OG_IMAGE = `${SITE_URL}/assets/og-techxtreme.jpg`;
 export const SITE_KEYWORDS = [
-  "Techxtreme",
+  "Atharva Chavan",
+  "Atharva Chavan portfolio",
   "web development studio",
   "WordPress custom theme",
   "SEO directory",

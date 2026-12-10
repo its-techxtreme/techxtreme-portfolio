@@ -27,7 +27,7 @@ export function Work() {
       <Seo
         title="Work"
         path="/work"
-        description="Techxtreme portfolio â€” OutreachOS, Project AP-I, London Museums, Virtalent, AI dashboards, and more shipped builds with real screenshots."
+        description="Selected work by Atharva Chavan — OutreachOS, Project AP-I, London Museums, WebGram, NookOS and more shipped builds with real screenshots."
         image="/assets/og-techxtreme.jpg"
       />
       <Reveal>
@@ -38,8 +38,8 @@ export function Work() {
           <span className="text-gradient">Zero filler.</span>
         </h1>
         <p className="mt-4 max-w-xl text-lg text-muted">
-          Filter by type â€” every project links to a full case study with real screenshots. Newest: OutreachOS and
-          Project AP-I.
+          Filter by type — every project links to a full case study with real screenshots. Newest work includes
+          OutreachOS, Project AP-I, WebGram and NookOS.
         </p>
       </Reveal>
 

@@ -53,7 +53,7 @@ export function Seo({
   jsonLd,
 }: SeoProps) {
   useEffect(() => {
-    const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — Remote Digital Studio`;
+    const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — Developer & Designer`;
     const url = `${SITE_URL}${path === "/" ? "" : path}`;
     const absImage = image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 
@@ -89,40 +89,33 @@ export function Seo({
 /** Sitewide graph — keep separate from per-page JSON-LD */
 export function SiteJsonLd() {
   useEffect(() => {
-    upsertJsonLd("seo-jsonld-site", [organizationJsonLd(), websiteJsonLd()]);
+    upsertJsonLd("seo-jsonld-site", [personJsonLd(), websiteJsonLd()]);
   }, []);
   return null;
 }
 
-export function organizationJsonLd() {
+export function personJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#organization`,
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
     name: SITE_NAME,
     url: SITE_URL,
     email: "techxtremebuisness@gmail.com",
+    jobTitle: "Developer & Designer",
     description: SITE_DESCRIPTION,
-    foundingDate: "2024",
-    areaServed: "Worldwide",
     sameAs: [SOCIAL.github],
     knowsAbout: [
       "Web development",
-      "WordPress custom themes",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Python",
       "SEO directories",
       "AI platforms",
       "Workflow automation",
-      "Lead generation software",
-      "Next.js",
       "n8n",
     ],
-    makesOffer: {
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: "Custom websites, directories, and AI platforms",
-      },
-    },
   };
 }
 
@@ -134,7 +127,7 @@ export function websiteJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#person` },
     inLanguage: "en",
   };
 }
@@ -143,7 +136,7 @@ export function projectsItemListJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Techxtreme portfolio projects",
+    name: "Selected projects by Atharva Chavan",
     itemListElement: projects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -164,7 +157,7 @@ export function projectJsonLd(slug: string) {
     description: p.description,
     url: `${SITE_URL}/work/${p.slug}`,
     image: `${SITE_URL}${p.image}`,
-    creator: { "@id": `${SITE_URL}/#organization` },
+    creator: { "@id": `${SITE_URL}/#person` },
     keywords: p.tags.join(", "),
     ...(p.liveUrl || p.repoUrl
       ? { sameAs: [p.liveUrl, p.repoUrl].filter(Boolean) as string[] }

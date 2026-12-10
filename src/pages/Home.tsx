@@ -1,7 +1,7 @@
 ﻿import { projects } from "../data/projects";
 import { AuraShowcase } from "../components/home/AuraShowcase";
 import { CtaBand } from "../components/home/CtaBand";
-import { Hero } from "../components/home/Hero";
+import { AuthorHero } from "../components/home/AuthorHero";
 import { HorizonStrip } from "../components/home/HorizonStrip";
 import { ProcessSection } from "../components/home/ProcessSection";
 import { ServicesTabs } from "../components/home/ServicesTabs";
@@ -24,15 +24,15 @@ const testimonials = [
   },
   {
     quote:
-      "The AI dashboard replaced hours of manual research. Multi-model consensus in one screen â€” game changer for our trading desk.",
+      "The AI dashboard replaced hours of manual research. Multi-model consensus in one screen — a game changer for the desk.",
     name: "Private platform client",
-    role: "Prediction markets Â· NDA",
+    role: "Prediction markets · NDA",
   },
   {
     quote:
       "Fast turnaround, clear written updates. The VA site went live and started generating consultation leads within weeks.",
     name: "Service business founder",
-    role: "Lead-gen Â· Service site",
+    role: "Lead-gen · Service site",
   },
 ];
 
@@ -47,20 +47,19 @@ export function Home() {
         image="/assets/og-techxtreme.jpg"
         jsonLd={projectsItemListJsonLd()}
       />
-      <Hero />
+      <AuthorHero />
       <HorizonStrip />
 
       <SectionAmbient tone="cyan" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
         <Reveal>
           <SectionLabel>Selected work</SectionLabel>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-            Shipped products.
+            Selected work.
             <br />
-            <span className="text-gradient">Real screenshots.</span>
+            <span className="text-gradient">Built, not mocked.</span>
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            Live client sites use real captures. Aura R&D and client apps use designed product UI â€” never stock
-            photos pretending to be yours.
+            Live products, client sites and R&D — each with the details, screenshots and decisions behind it.
           </p>
         </Reveal>
 
@@ -100,7 +99,7 @@ export function Home() {
         <Reveal>
           <SectionLabel>Capabilities</SectionLabel>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-            One studio.
+            One builder.
             <br />
             <span className="text-gradient">Full stack.</span>
           </h2>

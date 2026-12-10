@@ -1,4 +1,4 @@
-# Techxtreme — full project index for LLMs
+# Atharva Chavan — full project index for LLMs
 
 Site: https://techxtreme.me
 Email: techxtremebuisness@gmail.com
@@ -50,3 +50,56 @@ Type: Reddit & X lead scanning automation
 ## JEE Notes Wallah
 URL: https://techxtreme.me/work/study-notes
 Type: Client EdTech mobile UI + Firebase membership architecture
+
+## New Anime Tab
+URL: https://techxtreme.me/work/anime-tab
+Live: https://animetab.techxtreme.me
+Type: Browser new tab
+Summary: Anime-themed replacement for the browser default tab with clock, date, shortcuts, search, countdown timer and a ten-track music player.
+Stack: HTML, CSS, JavaScript, Vite
+
+## WebGram
+URL: https://techxtreme.me/work/webgram
+Live: https://webgram.techxtreme.me
+Type: Browser new tab
+Summary: Instagram-shaped new tab for Hack Club Stardance with story shortcuts and a live public Bluesky feed. Likes and settings stored locally.
+Stack: HTML, CSS, JavaScript, Bluesky public API
+
+## NookOS V3
+URL: https://techxtreme.me/work/nookos
+Live: https://colourfulnook-os.techxtreme.me
+Type: Web desktop
+Summary: Lightweight browser desktop with draggable, resizable windows, notes, calculator, music, camera, gallery, terminal, browser, widgets and theme settings.
+Stack: HTML, CSS, JavaScript
+
+## CipherOS
+URL: https://techxtreme.me/work/cipheros
+Live: https://cipheros.techxtreme.me/
+Type: Web desktop
+Summary: Minimal web desktop with viewport-clamped windows, nine accent themes, editable taskbar branding and a photos app with preview and multi-window open.
+Stack: HTML, CSS, JavaScript
+
+## Aarya Portfolio
+URL: https://techxtreme.me/work/aarya-portfolio
+Type: Client portfolio
+Summary: Fully responsive personal portfolio for Aarya Kulkarni, built as a static site with plain HTML, CSS and JavaScript.
+Stack: HTML, CSS, JavaScript
+
+## Receipt!
+URL: https://techxtreme.me/work/receipt
+Type: Generative art
+Summary: Hack Club Receipt submission — a p5.js sketch rendered to a 384px black-and-white image and printed on a thermal receipt.
+Stack: p5.js, Vite
+
+## My Awesome Website
+URL: https://techxtreme.me/work/my-awesome-website
+Live: https://its-techxtreme.github.io/my-awesome-website/
+Type: Archive
+Summary: First static Techxtreme portfolio with home, work, about and contact pages, theme toggle and filterable work grid.
+Stack: HTML, CSS, JavaScript, GitHub Pages
+
+## AniPad
+URL: https://techxtreme.me/work/ani-pad
+Type: Hardware R&D
+Summary: Custom mechanical keypad designed in KiCad with Cherry MX switches, a rotary encoder and 3D-printed case iterations.
+Stack: KiCad, 3D printing

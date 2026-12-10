@@ -1,6 +1,8 @@
-# Techxtreme Portfolio
+# Atharva Chavan — Portfolio
 
-Premium **React + Tailwind + Framer Motion** portfolio — live at **[techxtreme.me](https://techxtreme.me)** (also [techxtreme.is-a.dev](https://techxtreme.is-a.dev)).
+Personal portfolio for applications and client work. **React + Tailwind + Framer Motion**, with an editorial hero adapted from a 21st.dev component and your cut-out portrait.
+
+Live at **[techxtreme.is-a.dev](https://techxtreme.is-a.dev)** (also [Vercel](https://techxtreme-portfolio.vercel.app) · [GitHub Pages](https://its-techxtreme.github.io/techxtreme-portfolio/)).
 
 ## Shipped products (live)
 

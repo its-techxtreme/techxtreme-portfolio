@@ -154,17 +154,17 @@ export function Contact() {
       <Seo
         title="Contact"
         path="/contact"
-        description="Contact Techxtreme — share scope, timeline, and budget for websites, directories, AI platforms, or automation. Reply within 24 hours on qualified leads."
+        description="Get in touch with Atharva Chavan — share scope, timeline and budget for websites, directories, AI platforms or automation."
       />
       <Reveal>
         <SectionLabel>Contact</SectionLabel>
         <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-          Let's build
+          Let's make
           <br />
-          <span className="text-gradient">your next product.</span>
+          <span className="text-gradient">something good.</span>
         </h1>
         <p className="mt-4 max-w-xl text-lg text-muted">
-          Serious inquiries only. Share your scope, timeline, and budget — I reply within 24 hours on qualified leads.
+          Share your scope, timeline and budget. I read every message and reply as soon as I can.
         </p>
       </Reveal>
 
@@ -208,7 +208,7 @@ export function Contact() {
             onSubmit={onSubmit}
             className="glass-card flex flex-col gap-4 rounded-card border border-line p-4 sm:p-6 md:p-8"
           >
-            <input type="hidden" name="_subject" value="New project inquiry — Techxtreme" />
+            <input type="hidden" name="_subject" value="New inquiry — Atharva Chavan portfolio" />
             <input type="hidden" name="_captcha" value="false" />
             <input
               type="hidden"

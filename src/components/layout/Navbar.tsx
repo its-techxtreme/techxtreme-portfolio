@@ -70,7 +70,7 @@ export function Navbar() {
           className="rounded-full bg-accent px-3.5 py-2 font-display text-sm font-bold text-bg shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)] dark:bg-accent dark:text-bg light:bg-light-accent light:text-light-bg"
           onClick={() => setMenuOpen(false)}
         >
-          TX
+          AC
         </Link>
 
         <nav className="hidden items-center gap-0.5 lg:flex">
@@ -95,7 +95,7 @@ export function Navbar() {
         <div className="ml-1 hidden items-center gap-2 lg:flex">
           <ThemeToggle />
           <ButtonLink to="/contact" className="!py-2.5 !text-[0.82rem]">
-            Start project
+            Get in touch
           </ButtonLink>
         </div>
 
@@ -145,7 +145,7 @@ export function Navbar() {
                 className="inline-flex rounded-full bg-gradient-to-br from-accent to-cyan-600 px-6 py-3.5 text-sm font-bold text-bg dark:from-accent dark:to-cyan-600 dark:text-bg light:from-light-accent light:to-light-accent-2 light:text-light-bg"
                 onClick={() => setMenuOpen(false)}
               >
-                Start project →
+                Get in touch →
               </Link>
             </nav>
           </motion.div>
