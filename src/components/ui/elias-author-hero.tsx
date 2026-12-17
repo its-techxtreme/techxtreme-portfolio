@@ -34,7 +34,7 @@ export interface EliasNavItem {
 }
 
 export interface EliasBook {
-  /** Small label under the book, e.g. "The Latest Book" */
+  /** Small label under the book, e.g. "Now live" */
   label: string
   /** Book title, printed on the spine and used for the accessible name */
   title: string
@@ -46,12 +46,14 @@ export interface EliasBook {
   art: 'sunrise' | 'lamp' | 'path' | 'days'
   /** Cover paper, cover type and spine colours (any CSS colour) */
   colors: { cover: string; type: string; spine: string }
-  /** Eyebrow of the first page, e.g. "Chapter one" */
+  /** Eyebrow of the first page, e.g. "Case study" */
   chapter: string
   /** Title of the first chapter */
   chapterTitle: string
   /** Opening text shown on the first page when the book is open */
   text: string
+  /** Where the caption arrow points; falls back to the shared book link */
+  href?: string
 }
 
 export interface EliasLetter {
@@ -274,8 +276,8 @@ const reveal = (reduceMotion: boolean | null, delay: number, duration = 1): Tran
 
 
 /**
- * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from ink through a warm
- * dark grey (so the coat keeps its texture) and the accent orange to the page colour. ea-ink-outline keeps
+ * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from ink through a cool
+ * dark grey (so the coat keeps its texture) and the accent cobalt to the page colour. ea-ink-outline keeps
  * only a 2px band inside each letter's silhouette.
  */
 const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
@@ -287,9 +289,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.25 1 0.965' />
-          <feFuncG type='table' tableValues='0.078 0.215 0.282 0.957' />
-          <feFuncB type='table' tableValues='0.071 0.195 0.161 0.941' />
+          <feFuncR type='table' tableValues='0.055 0.173 0 0.949' />
+          <feFuncG type='table' tableValues='0.067 0.192 0.278 0.957' />
+          <feFuncB type='table' tableValues='0.078 0.220 0.671 0.961' />
         </feComponentTransfer>
       </filter>
 
@@ -304,7 +306,7 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
 
 
 
-// Cover art for Small Days, Long Life: a calendar of small days in sky blue, with one day marked in coral
+// Cover art: a calendar of small days in sky blue, with one day marked in cobalt
 const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
   // Five days across, four weeks down; the marked day sits in the third week
   const days = Array.from({ length: 20 }, (_, index) => ({
@@ -331,7 +333,7 @@ const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
 
 
 
-// Cover art for Deep Work, Light Life: a stack of books under the warm round glow of a desk lamp, in sage
+// Cover art: a stack of books under the warm round glow of a desk lamp, in sage
 const AuthorCoverLamp = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
@@ -348,7 +350,7 @@ const AuthorCoverLamp = (props: SVGProps< SVGSVGElement >) => {
 
 
 
-// Cover art for Notes on Being Here: a winding walking path with footsteps along it and a pale moon, in lavender
+// Cover art: a winding walking path with footsteps along it and a pale moon, in lavender
 const AuthorCoverPath = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
@@ -374,7 +376,7 @@ const AuthorCoverPath = (props: SVGProps< SVGSVGElement >) => {
 
 
 
-// Cover art for A More Intentional Life: a soft peach sun rising over a ruled horizon
+// Cover art: a soft peach sun rising over a ruled horizon
 const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
@@ -401,7 +403,7 @@ type InkButtonProps = {
 }
 
 /**
- * The hero's one button style: an outlined pill with an orange disc. On hover ink floods the pill outward from the
+ * The hero's one button style: an outlined pill with an cobalt disc. On hover ink floods the pill outward from the
  * disc, the label turns to the page colour, and the arrow leaves its disc as a fresh one slides in.
  */
 const InkButton = ({ label, icon = 'right', href, disabled = false, onClick, className }: InkButtonProps) => {
@@ -552,8 +554,8 @@ const modeFor = (target: EventTarget | null): CursorMode => {
 }
 
 /**
- * The hero's cursor: an orange ink dot rimmed in the page colour, so it shows on orange, ink and cream alike.
- * Over a link it opens into a thin orange ring; over the book it becomes a solid disc that reads "Click".
+ * The hero's cursor: an cobalt ink dot rimmed in the page colour, so it shows on cobalt, ink and cream alike.
+ * Over a link it opens into a thin cobalt ring; over the book it becomes a solid disc that reads "Click".
  */
 const InkCursor = () => {
   // States
@@ -1062,7 +1064,7 @@ type EnvelopeProps = { date: string }
 
 /**
  * The envelope from the back, built in code, and the sealing in four beats: the letter slides down into the
- * pocket, the flap swings shut over it, the orange wax seal is pressed, and the postmark for the day it opens
+ * pocket, the flap swings shut over it, the cobalt wax seal is pressed, and the postmark for the day it opens
  * is stamped on the bottom fold
  */
 const Envelope = ({ date }: EnvelopeProps) => {
@@ -1258,7 +1260,7 @@ const TURN_SPRING = { stiffness: 160, damping: 20, mass: 0.7 }
 // Opening is slower and heavier than the hover turn, like a real cover swinging over
 const OPEN_SPRING = { stiffness: 90, damping: 17, mass: 0.9 }
 
-// How the book rests: turned a little so its orange spine shows, tipped back slightly as if standing on a shelf
+// How the book rests: turned a little so its cobalt spine shows, tipped back slightly as if standing on a shelf
 const REST = { rotateY: -24, rotateX: 6 }
 
 /**
@@ -1556,7 +1558,7 @@ const FeaturedBook = () => {
           </m.span>
         </m.span>
         <m.a
-          href={BOOK_CARD.href}
+          href={book.href ?? BOOK_CARD.href}
           aria-label={`Read about ${book.title}`}
           className='ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2'
           initial={{ transform: 'scale(0) rotate(-90deg)' }}
@@ -1591,7 +1593,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
 /**
  * Painted back to front: the giant name, the book and the letter to tomorrow, then the portrait. With a mouse, the portrait and
  * the name drift apart for depth, and an ink spotlight follows the cursor: inside it the name and portrait are
- * swapped for outlined type and an ink-and-orange duotone, like a light passed over a printer's proof.
+ * swapped for outlined type and an ink-and-cobalt duotone, like a light passed over a printer's proof.
  */
 const HeroSection = () => {
   // Context
@@ -2000,7 +2002,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* Menu type: medium capitals with open tracking; the current page is marked with a small orange dot */
+/* Menu type: medium capitals with open tracking; the current page is marked with a small cobalt dot */
 .ea-nav-link {
   font-size: clamp(12px, 3.4vw, 13px);
   letter-spacing: 0.06em;
@@ -2113,7 +2115,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * The ink button (CONTACT and the letter's actions): an outlined pill with an orange arrow disc at its end. On
+ * The ink button (CONTACT and the letter's actions): an outlined pill with an cobalt arrow disc at its end. On
  * hover or keyboard focus a circle of ink grows out of the disc until it fills the pill, the label turns to
  * the page colour, and the arrow leaves its disc as a fresh one arrives from the other side.
  */
@@ -2492,7 +2494,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     opacity 0.4s;
 }
 
-/* Dim while the letter is being typed, full once it is finished, and pressed flat in orange as it seals */
+/* Dim while the letter is being typed, full once it is finished, and pressed flat in cobalt as it seals */
 .ea-letter-stamp {
   opacity: 0.35;
 }
@@ -2536,7 +2538,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   white-space: pre-wrap;
 }
 
-/* The typewriter's caret: an orange block that blinks after the last typed character */
+/* The typewriter's caret: an cobalt block that blinks after the last typed character */
 .ea-letter-caret {
   display: inline-block;
   width: 0.55em;
@@ -3070,7 +3072,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 /**
  * The code-built hardcover, sized from its frame (cqh) so it keeps its proportion at every width. It is a box:
- * back, page edges, orange spine, the first page, and a cover hinged on its left edge so it can swing open.
+ * back, page edges, cobalt spine, the first page, and a cover hinged on its left edge so it can swing open.
  */
 /**
  * Holds one book while it slides in or out, so the book's own turning and opening stay independent of the swap.
@@ -3149,7 +3151,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-spine > span {
-  color: var(--ea-cover-type, var(--color-ea-ink));
+  color: var(--color-ea-page);
   font-size: 3.4cqh;
   font-weight: 600;
   letter-spacing: 0.08em;
