@@ -136,6 +136,26 @@ export function ProjectTile({ project }: { project: Project }) {
               className="h-full w-full object-cover object-top transition group-hover:scale-[1.04]"
             />
           )}
+
+          {/*
+            The cover's bottom-right corner is notched out to the page colour,
+            feathered at both seams, with the arrow nested inside the cut.
+          */}
+          <div className="absolute bottom-0 right-0 h-20 w-20 rounded-tl-[3rem] bg-bg" aria-hidden />
+          <div
+            className="absolute bottom-20 right-0 h-7 w-7 bg-[radial-gradient(circle_at_0%_0%,transparent_27.5px,var(--theme-bg)_28px)]"
+            aria-hidden
+          />
+          <div
+            className="absolute bottom-0 right-20 h-7 w-7 bg-[radial-gradient(circle_at_0%_0%,transparent_27.5px,var(--theme-bg)_28px)]"
+            aria-hidden
+          />
+          <span
+            className="absolute bottom-0 right-0 grid h-16 w-16 place-items-center rounded-full border border-line bg-bg text-lg text-accent transition group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
+            aria-hidden
+          >
+            ↗
+          </span>
         </div>
         <div className="p-5 sm:p-7">
           <h3 className="font-display text-xl font-bold">{project.title}</h3>
