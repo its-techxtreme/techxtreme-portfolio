@@ -185,15 +185,6 @@
     color: transparent;
   }
 
-  /* Light mode: remap hardcoded zinc text utilities */
-  html.light .text-zinc-100 {
-    color: var(--theme-text);
-  }
-
-  html.light .text-zinc-300 {
-    color: var(--theme-text-soft);
-  }
-
   html.light .divide-line > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--theme-line);
   }
