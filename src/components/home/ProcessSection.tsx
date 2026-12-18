@@ -31,7 +31,7 @@ export function ProcessSection() {
         {steps.map((s, i) => (
           <Reveal key={s.step} delay={i * 0.08}>
             <div
-              className={`group relative isolate flex min-h-[240px] flex-col justify-end overflow-hidden rounded-card border bg-bg-2 p-6 transition duration-300 sm:min-h-[280px] sm:p-7 light:bg-white light:shadow-[0_4px_24px_rgba(100,150,185,0.1)] ${
+              className={`group relative isolate flex min-h-[240px] flex-col justify-start overflow-hidden rounded-card border bg-bg-2 p-6 transition duration-300 sm:min-h-[280px] sm:p-7 light:bg-white light:shadow-[0_4px_24px_rgba(100,150,185,0.1)] ${
                 s.active
                   ? "border-accent/40 shadow-[0_0_30px_-8px_rgba(36,80,196,0.2)] light:border-light-accent/50 light:shadow-[0_4px_28px_rgba(0,71,171,0.18)]"
                   : "border-line hover:border-accent/25 light:hover:border-light-accent/30"
@@ -46,12 +46,18 @@ export function ProcessSection() {
               <div className="relative z-10">
                 <h3 className="font-display text-lg font-bold sm:text-xl">{s.title}</h3>
                 <p className="mt-2 text-sm text-muted">{s.desc}</p>
-                {s.active && (
-                  <span className="mt-4 inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-accent">
-                    <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-accent" />
-                    Active phase
-                  </span>
-                )}
+                {/*
+                  Every card keeps the badge row so the four titles sit on the
+                  same line — only the live phase actually says anything.
+                */}
+                <span
+                  className={`mt-4 inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-accent ${
+                    s.active ? "" : "invisible"
+                  }`}
+                >
+                  <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-accent" />
+                  Active phase
+                </span>
               </div>
             </div>
           </Reveal>
