@@ -65,7 +65,7 @@ export function About() {
           <span className="text-gradient">End to end.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">
-          I'm Atharva — a developer and designer who takes ideas from first sketch to shipped software: custom
+          I&rsquo;m Atharva — a developer and designer who takes ideas from first sketch to shipped software: custom
           themes, SEO directories, lead-gen sites, AI tools and small browser experiments. Every case study uses
           real screenshots — live URLs where the client allows it.
         </p>
