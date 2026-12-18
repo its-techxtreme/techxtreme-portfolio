@@ -2238,8 +2238,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * Phones and tablets: the name and portrait form one framed figure, the portrait standing on a sheet of paper;
- * the introduction, the writing pad, the book and the social links follow it
+ * Phones and tablets: the name and portrait form one framed figure whose crop runs off the first screen's foot,
+ * the way the portrait meets the edge on the composition; the introduction, the writing pad, the book and the
+ * social links follow it
  */
 .ea-stage {
   padding-block: clamp(12px, 2cqw, 24px) clamp(40px, 6cqw, 72px);
@@ -2254,7 +2255,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     'pad'
     'book'
     'socials';
-  row-gap: clamp(40px, 5.5cqw, 72px);
+  row-gap: 0;
+}
+
+/* The figure meets the introduction with no seam; the stack below keeps its breathing room */
+.ea-pad,
+.ea-book,
+.ea-socials {
+  margin-top: clamp(40px, 5.5cqw, 72px);
 }
 
 .ea-figure {
@@ -2267,6 +2275,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
      inline-size containment would collapse the box to zero */
   width: min(100%, 78vh);
   margin-inline: auto;
+  /* How far the portrait stands: the screen's height, less the room the name and the head's air under it
+     need. The name's stage and the portrait both read it, so the two can never disagree */
+  --ea-stand-h: calc(100svh - 160px);
 }
 
 /* The name and portrait layers only matter on the wide composition; on smaller screens they leave no box */
@@ -2294,6 +2305,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: flex;
   flex-direction: column;
   line-height: 0.8;
+  /* The stage: one stand-height plus the air the head keeps under the letters, reaching past the first
+     screen's foot so the portrait's crop lands on the screen's edge */
+  padding-bottom: calc(var(--ea-stand-h) + 20px);
 }
 
 /* Set on each line, not the heading, so the em resolves against the giant size rather than 16px */
@@ -2331,50 +2345,21 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   margin-right: -0.05em;
 }
 
-/* The paper the portrait stands on, where the composition's desk sits on a wide screen */
-.ea-figure::after {
-  content: '';
-  display: block;
-  width: 64cqw;
-  height: 60cqw;
-  margin: 3cqw 0 0 auto;
-  border-radius: 10px 10px 0 0;
-  background: var(--color-ea-paper);
-}
-
+/**
+ * The portrait reaches from just under the name to the foot of the stage: its crop falls past the first screen's
+ * edge the way it meets the edge on the composition, and the box keeps the cut-out's own proportions while
+ * centring itself in the figure
+ */
 .ea-portrait {
   position: absolute;
   z-index: 1;
-  top: 9cqw;
-  left: -3cqw;
-  height: calc(100% - 9cqw);
-  width: auto;
+  right: auto;
+  bottom: 0;
+  left: calc(50% - var(--ea-stand-h) * 986 / 1731 / 2);
+  top: auto;
+  height: var(--ea-stand-h);
+  width: calc(var(--ea-stand-h) * 986 / 1731);
   max-width: none;
-}
-
-/**
- * Phones: the portrait stands on a band of paper at the figure's foot rather than beside an empty sheet, so the
- * first screen holds the name, the figure and the ground it rests on
- */
-@media (max-width: 639px) {
-  .ea-figure {
-    min-height: 116cqw;
-  }
-
-  .ea-figure::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 6cqw;
-    width: auto;
-    height: 30cqw;
-    margin: 0;
-    border-radius: 10px 10px 0 0;
-  }
-
-  .ea-portrait {
-    height: calc(100% - 9cqw - 30cqw);
-  }
 }
 
 .ea-intro {
@@ -2454,8 +2439,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     column-gap: 32px;
   }
 
-  .ea-figure::after {
-    height: 48cqw;
+  /* The book shares the introduction's row, so it takes no top margin of its own */
+  .ea-book {
+    margin-top: 0;
   }
 }
 
@@ -2796,10 +2782,19 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     --ea-head: calc(55 * var(--ea-u));
     --ea-portrait-max: max(738 * var(--ea-u), 640px);
 
-    /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
-    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
+    /* The portrait's left edge: held against MONROE (set from the right edge) so its right side still meets the
+       name as the cut-out narrows, stopped short of MONROE's first letter so the head never lands on it, and
+       never nearer than 140px to the edge where the social links sit */
+    --ea-portrait-left: max(
+      min(
+        100cqw - 999 * var(--ea-u),
+        100cqw - 727 * var(--ea-u) - var(--ea-portrait-h) * 986 / 1731 * 68 / 100 - 24px
+      ),
+      140px
+    );
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
-    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
+    /* Held 180 units under the top of ELIAS: the head rests in the clear air below the first line, never across it */
+    --ea-portrait-h: min(100cqh - var(--ea-top) - 180 * var(--ea-u), var(--ea-portrait-max));
     /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */
     --ea-last-top: calc(var(--ea-top) + 218 * var(--ea-u));
     --ea-last-base: calc(var(--ea-top) + 356 * var(--ea-u));
@@ -2861,6 +2856,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     position: static;
     display: block;
     line-height: 1;
+    padding-bottom: 0;
   }
 
   /**
@@ -2954,8 +2950,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   /**
-   * Stands on the bottom edge with the top of its head 55px under the top of ELIAS. Its left edge stays put as
-   * it grows, never nearer than 221px, so the coat clears the social links and leaves MONROE's M readable
+   * Stands on the bottom edge with its head clear of the first line's capitals, its left edge never nearer than
+   * 221px, so the coat clears the social links and leaves MONROE's M readable
    */
   .ea-portrait {
     z-index: 2;
@@ -3037,6 +3033,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     /* Near the bottom edge, or just under the introduction when the screen is too short for that */
     top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
+  }
+
+  /* The stack's rhythm belongs to the canvas's rows, which this composition doesn't lay out in */
+  .ea-pad,
+  .ea-book,
+  .ea-socials {
+    margin-top: 0;
   }
 }
 
