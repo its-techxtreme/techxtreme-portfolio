@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { trackCta } from "../../lib/analytics";
 
 type Variant = "primary" | "ghost";
 
@@ -21,11 +22,21 @@ interface BaseProps {
   children: ReactNode;
 }
 
+/** Pulls the readable words out of a button's children for the event label. */
+function labelOf(children: ReactNode): string {
+  if (typeof children === "string") return children.trim();
+  if (Array.isArray(children)) {
+    return children.map(labelOf).filter(Boolean).join(" ");
+  }
+  return "";
+}
+
 export function Button({
   variant = "primary",
   className,
   children,
   type = "button",
+  onClick,
   ...props
 }: BaseProps & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
@@ -36,6 +47,10 @@ export function Button({
         styles[variant],
         className
       )}
+      onClick={(event) => {
+        trackCta(labelOf(children), window.location.pathname);
+        onClick?.(event);
+      }}
       {...props}
     >
       {children}
@@ -55,15 +70,23 @@ export function ButtonLink({
     styles[variant],
     className
   );
+  const handleClick = () => trackCta(labelOf(children), window.location.pathname, to);
+
   if (external || to.startsWith("http")) {
     return (
-      <a href={to} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={to}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
+        onClick={handleClick}
+      >
         {children}
       </a>
     );
   }
   return (
-    <Link to={to} className={classes}>
+    <Link to={to} className={classes} onClick={handleClick}>
       {children}
     </Link>
   );

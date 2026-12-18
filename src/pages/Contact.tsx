@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { EMAIL, FORM_ACTION } from "../lib/constants";
+import { trackFormSubmit } from "../lib/analytics";
 import { Button } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
 import { SectionLabel } from "../components/ui/SectionLabel";
@@ -138,6 +139,7 @@ export function Contact() {
   };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    trackFormSubmit("contact", window.location.pathname);
     const form = e.currentTarget;
     const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
     const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
