@@ -5,6 +5,7 @@ import { AuthorHero } from "../components/home/AuthorHero";
 import { HorizonStrip } from "../components/home/HorizonStrip";
 import { ProcessSection } from "../components/home/ProcessSection";
 import { ServicesTabs } from "../components/home/ServicesTabs";
+import { TestimonialStage } from "../components/home/TestimonialStage";
 import { BentoCard } from "../components/projects/ProjectCard";
 import { ButtonLink } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
@@ -122,22 +123,9 @@ export function Home() {
             </h2>
           </ParallaxCapsule>
         </Reveal>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.1}>
-              <blockquote className="flex h-full flex-col rounded-card border border-line bg-bg-2 p-6 transition hover:-translate-y-1.5 hover:border-accent/40 sm:p-8">
-                <span aria-hidden className="font-display text-4xl leading-none text-accent">
-                  &ldquo;
-                </span>
-                <p className="mt-3 flex-1 leading-relaxed text-zinc-300 light:text-light-primary">{t.quote}</p>
-                <footer className="mt-6 border-t border-line pt-4 text-sm text-muted">
-                  <strong className="block text-accent">{t.name}</strong>
-                  {t.role}
-                </footer>
-              </blockquote>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <TestimonialStage items={testimonials} />
+        </Reveal>
       </SectionAmbient>
 
       <CtaBand />
