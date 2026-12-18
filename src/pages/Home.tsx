@@ -63,7 +63,8 @@ export function Home() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-4 md:mt-12 md:grid-cols-12">
+        {/* A hairline closes the header the way a rule sets off a catalogue entry */}
+        <div className="mt-10 grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-4 border-t border-line pt-10 md:mt-12 md:grid-cols-12 md:pt-12">
           {projects.map((p) => (
             <BentoCard key={p.slug} project={p} />
           ))}
@@ -76,9 +77,9 @@ export function Home() {
               href={p.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex max-w-full items-center gap-2 break-all rounded-full border border-line bg-white/[0.03] px-3 py-2 text-xs font-semibold text-muted transition hover:-translate-y-0.5 hover:border-accent hover:text-accent sm:max-w-none sm:break-normal sm:px-4 sm:text-sm"
+              className="inline-flex max-w-full items-center gap-2 break-all rounded-full border border-line bg-bg-2 px-3 py-2 text-xs font-semibold text-muted transition hover:-translate-y-0.5 hover:border-accent hover:text-accent sm:max-w-none sm:break-normal sm:px-4 sm:text-sm"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-lime shadow-[0_0_8px_#a3e635]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
               {p.liveUrl!.replace("https://", "")}
             </a>
           ))}
@@ -86,7 +87,7 @@ export function Home() {
 
         <Reveal className="mt-10 text-center">
           <ButtonLink to="/work" variant="ghost">
-            View all projects â†’
+            View all projects →
           </ButtonLink>
         </Reveal>
       </SectionAmbient>
