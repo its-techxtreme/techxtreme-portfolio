@@ -198,7 +198,7 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           {sent && (
-            <p className="mb-4 rounded-lg bg-lime/10 px-4 py-3 text-sm text-lime">
+            <p className="mb-4 rounded-lg bg-accent/10 px-4 py-3 text-sm text-accent">
               Message sent — I'll reply within 24 hours.
             </p>
           )}

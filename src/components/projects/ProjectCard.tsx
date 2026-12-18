@@ -5,8 +5,7 @@ import type { Project } from "../../data/projects";
 import { assetUrl } from "../../lib/assets";
 
 function tagClass(tag: string) {
-  if (tag === "Live") return "bg-lime/15 text-lime";
-  if (tag === "Client work") return "bg-accent/15 text-accent";
+  if (tag === "Live" || tag === "Client work") return "bg-accent/15 text-accent";
   return "bg-white/[0.08] text-accent";
 }
 
@@ -75,8 +74,9 @@ export function BentoCard({ project }: { project: Project }) {
             </span>
           ))}
         </div>
-        <h3 className="font-display text-2xl font-bold light:text-white">{project.title}</h3>
-        <p className="mt-1 text-sm text-muted light:text-zinc-300">{project.short}</p>
+        {/* The scrim is dark on both themes, so the copy stays light in both */}
+        <h3 className="font-display text-2xl font-bold text-white">{project.title}</h3>
+        <p className="mt-1 text-sm text-zinc-300">{project.short}</p>
       </div>
     </motion.div>
   );
@@ -86,7 +86,7 @@ export function ProjectTile({ project }: { project: Project }) {
   return (
     <motion.article
       className={clsx(
-        "group overflow-hidden rounded-card border border-line bg-bg-2 transition hover:-translate-y-2 light:bg-white",
+        "group overflow-hidden rounded-card border border-line bg-bg-2 transition hover:-translate-y-2",
         project.featured && "md:col-span-2"
       )}
       layout
@@ -137,7 +137,7 @@ export function ProjectTile({ project }: { project: Project }) {
             />
           )}
         </div>
-        <div className="p-5 sm:p-7 light:bg-white">
+        <div className="p-5 sm:p-7">
           <h3 className="font-display text-xl font-bold">{project.title}</h3>
           <p className="mt-2 text-sm text-muted">{project.short}</p>
         </div>

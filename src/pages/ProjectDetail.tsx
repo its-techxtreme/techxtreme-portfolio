@@ -11,8 +11,7 @@ import { assetUrl } from "../lib/assets";
 import { projectJsonLd, Seo } from "../components/seo/Seo";
 
 function tagClass(tag: string) {
-  if (tag === "Live") return "border-lime/35 text-lime";
-  if (tag === "Client work") return "border-accent/35 text-accent";
+  if (tag === "Live" || tag === "Client work") return "border-accent/35 text-accent";
   return "text-muted";
 }
 

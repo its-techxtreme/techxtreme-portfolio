@@ -43,7 +43,7 @@ export function Work() {
         </p>
       </Reveal>
 
-      <Reveal className="mt-10 flex flex-wrap gap-2">
+      <Reveal className="mt-10 flex flex-wrap gap-2 border-t border-line pt-10">
         {filters.map((f) => (
           <button
             key={f.id}
@@ -52,8 +52,8 @@ export function Work() {
             className={clsx(
               "rounded-full border px-5 py-2.5 text-sm font-semibold transition",
               filter === f.id
-                ? "border-zinc-100 bg-zinc-100 text-bg dark:border-zinc-100 dark:bg-zinc-100 dark:text-bg light:border-light-primary light:bg-light-primary light:text-white"
-                : "border-line text-muted hover:text-zinc-100 light:hover:text-light-primary"
+                ? "border-accent bg-accent text-bg"
+                : "border-line text-muted hover:border-accent/40 hover:text-accent"
             )}
           >
             {f.label}
