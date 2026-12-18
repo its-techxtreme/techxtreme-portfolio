@@ -2020,6 +2020,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   font-size: 28px;
 }
 
+/* Phones: the wordmark takes the left of the first row at a smaller size, so it never runs under the contact disc */
+@media (max-width: 639px) {
+  .ea-nav-logo {
+    justify-self: start;
+    font-size: clamp(20px, 6.5vw, 28px);
+    white-space: nowrap;
+  }
+}
+
 /**
  * From 640px the navbar is one row: the wordmark in the exact centre and the four links mirroring each other
  * around it with one equal gap (--ea-nav-gap); the contact button ends on the right edge. Type and spacing
@@ -2341,6 +2350,31 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: calc(100% - 9cqw);
   width: auto;
   max-width: none;
+}
+
+/**
+ * Phones: the portrait stands on a band of paper at the figure's foot rather than beside an empty sheet, so the
+ * first screen holds the name, the figure and the ground it rests on
+ */
+@media (max-width: 639px) {
+  .ea-figure {
+    min-height: 116cqw;
+  }
+
+  .ea-figure::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 6cqw;
+    width: auto;
+    height: 30cqw;
+    margin: 0;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .ea-portrait {
+    height: calc(100% - 9cqw - 30cqw);
+  }
 }
 
 .ea-intro {
