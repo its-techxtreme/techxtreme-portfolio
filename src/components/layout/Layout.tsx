@@ -18,7 +18,7 @@ export function Layout() {
       <SiteJsonLd />
       <div className="pointer-events-none fixed inset-0 z-0 grid-bg" aria-hidden />
       {pathname !== "/" && <Navbar />}
-      <div className="min-w-0 overflow-x-hidden">
+      <div className="relative min-w-0 overflow-x-hidden">
         <Outlet />
       </div>
       <Footer />

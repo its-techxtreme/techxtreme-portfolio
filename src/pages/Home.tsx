@@ -40,7 +40,7 @@ export function Home() {
   const liveProjects = projects.filter((p) => p.liveUrl);
 
   return (
-    <main className="overflow-x-hidden">
+    <main className="relative overflow-x-hidden">
       <Seo
         path="/"
         description={SITE_DESCRIPTION}

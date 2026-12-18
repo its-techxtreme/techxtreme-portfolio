@@ -43,6 +43,13 @@
 }
 
 @layer base {
+  /* The page scrolls on the root; giving it a position keeps scroll-linked
+     measurements (framer-motion's offsets) from warning in dev */
+  html,
+  body {
+    position: relative;
+  }
+
   :root,
   html.dark {
     --theme-bg: var(--paper-950);
