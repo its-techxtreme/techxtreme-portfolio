@@ -1,5 +1,5 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { TECH_MARQUEE } from "../../lib/constants";
 import { CountUp } from "../ui/CountUp";
 
@@ -16,8 +16,6 @@ export function HorizonStrip() {
 
   return (
     <section className="relative z-10 overflow-hidden border-y border-line bg-bg-2 py-14">
-      <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" aria-hidden />
-
       <div className="relative overflow-hidden py-2">
         <div className="flex w-max animate-marquee">
           {items.map((t, i) => (
@@ -34,16 +32,19 @@ export function HorizonStrip() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto mt-10 grid max-w-site gap-4 px-6 md:grid-cols-4 md:px-12">
-        {stats.map((s, i) => (
-          <StatGlassCard key={s.label} stat={s} index={i} reduced={!!reduced} />
-        ))}
+      {/* The figures sit on one ruled row — number over caption, a hairline closing each cell */}
+      <div className="relative z-10 mx-auto mt-10 max-w-site px-6 md:px-12">
+        <div className="grid grid-cols-2 border-t border-line md:grid-cols-4">
+          {stats.map((s, i) => (
+            <StatCell key={s.label} stat={s} index={i} reduced={!!reduced} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function StatGlassCard({
+function StatCell({
   stat,
   index,
   reduced,
@@ -54,31 +55,23 @@ function StatGlassCard({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
-  const [hover, setHover] = useState(false);
 
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? false : { opacity: 0, y: 24 }}
+      initial={reduced ? false : { opacity: 0, y: 16 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className={`glass-card relative rounded-2xl p-6 transition duration-300 ${
-        stat.highlight || hover
-          ? "-translate-y-1 border-accent/40 shadow-[0_0_24px_-6px_rgba(34,211,238,0.35)]"
-          : "border-line hover:border-accent/25"
-      }`}
+      transition={{ delay: index * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="border-b border-line py-5 pr-5"
     >
-      {stat.highlight && (
-        <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs text-bg shadow-[0_0_12px_rgba(34,211,238,0.5)]">
-          ⚡
-        </span>
-      )}
-      <strong className="block font-display text-3xl font-bold text-gradient md:text-4xl">
+      <strong
+        className={`block font-display text-3xl font-semibold tracking-tight md:text-4xl ${
+          stat.highlight ? "text-accent" : ""
+        }`}
+      >
         {"end" in stat ? <CountUp end={stat.end} suffix={stat.suffix} /> : stat.value}
       </strong>
-      <span className="mt-2 block text-sm text-zinc-400">{stat.label}</span>
+      <span className="mt-1.5 block text-[0.8rem] leading-snug text-muted">{stat.label}</span>
     </motion.div>
   );
 }
