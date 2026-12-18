@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Budget range?",
-    a: "Projects typically start from focused builds — share your scope and I'll quote honestly.",
+    a: "Projects typically start from focused builds — share your scope and I’ll quote honestly.",
   },
 ];
 
@@ -159,7 +159,7 @@ export function Contact() {
       <Reveal>
         <SectionLabel>Contact</SectionLabel>
         <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-          Let's make
+          Let&rsquo;s make
           <br />
           <span className="text-gradient">something good.</span>
         </h1>
@@ -199,7 +199,7 @@ export function Contact() {
         <Reveal delay={0.1}>
           {sent && (
             <p className="mb-4 rounded-lg bg-accent/10 px-4 py-3 text-sm text-accent">
-              Message sent — I'll reply within 24 hours.
+              Message sent — I&rsquo;ll reply within 24 hours.
             </p>
           )}
           <form

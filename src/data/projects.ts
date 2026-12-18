@@ -261,7 +261,7 @@ export const projects: Project[] = [
     caseStudy: [
       "Panache Designs needed a sophisticated web presence that reflects their high-end interior work: the site had to feel premium, showcase their portfolio effectively, and convert visitors into consultation bookings.",
       "Built with Next.js and modern web technologies, the site features a cinematic hero section, elegant service showcases, and immersive project galleries. The design system uses warm neutrals and sophisticated typography to match their luxury positioning.",
-      "The result is a conversion-focused portfolio that positions Panache as the go-to studio for luxury interiors in Noida's premium residential and commercial sectors.",
+      "The result is a conversion-focused portfolio that positions Panache as the go-to studio for luxury interiors in Noida’s premium residential and commercial sectors.",
     ],
     image: "/assets/projects/panache-hero.png",
     categories: ["live", "client"],
@@ -359,7 +359,7 @@ export const projects: Project[] = [
     title: "New Anime Tab",
     short: "Anime new tab · clock · timer · music player",
     description:
-      "A replacement for the browser's empty new tab page: clock and date, quick shortcuts, Google search, a countdown timer and a ten-track music player in one calm anime-themed view.",
+      "A replacement for the browser’s empty new tab page: clock and date, quick shortcuts, Google search, a countdown timer and a ten-track music player in one calm anime-themed view.",
     caseStudy: [
       "The default new tab is a dead end. New Anime Tab turns it into a small daily dashboard — time, search, shortcuts and music without a login or an extension.",
       "The timer counts down with increment/decrement controls, an alert at zero and a red stop control. The player accepts up to ten SoundHelix tracks, embeds Spotify, and keeps playing when the window is hidden. State stays in the browser.",
@@ -530,7 +530,7 @@ export const projects: Project[] = [
     title: "Receipt!",
     short: "Generative art sketch · Hack Club thermal print",
     description:
-      "A generative-art submission for Hack Club's Receipt! — write a p5.js sketch, render it to a 384px black-and-white image and get it printed on a little thermal machine and posted back.",
+      "A generative-art submission for Hack Club’s Receipt! — write a p5.js sketch, render it to a 384px black-and-white image and get it printed on a little thermal machine and posted back.",
     caseStudy: [
       "Receipt! turns code into a physical object. The constraint is the charm: a small canvas, two colours, and a sketch that draws itself.",
       "The submission includes the editor, a render pipeline and a print target, plus a gallery frame for the finished output. The piece here is the submitted sketch rendered as a receipt.",
@@ -558,8 +558,8 @@ export const projects: Project[] = [
     description:
       "The first Techxtreme portfolio — a static, theme-aware site with home, work, about and contact pages, published on GitHub Pages.",
     caseStudy: [
-      "This was the starting point: a plain HTML/CSS/JS portfolio that established the studio's voice and page structure before the React rebuild.",
-      "It includes a theme toggle, a filterable work page and the original 'We engineer digital leverage' copy. It still lives on GitHub Pages as a record of where the portfolio began.",
+      "This was the starting point: a plain HTML/CSS/JS portfolio that established the studio’s voice and page structure before the React rebuild.",
+      "It includes a theme toggle, a filterable work page and the original ‘We engineer digital leverage’ copy. It still lives on GitHub Pages as a record of where the portfolio began.",
     ],
     image: "/assets/projects/my-awesome-website/home.png",
     categories: ["live"],
