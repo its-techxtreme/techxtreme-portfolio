@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import clsx from "clsx";
 import type { Project } from "../../data/projects";
 import { assetUrl } from "../../lib/assets";
@@ -14,6 +15,34 @@ function logoCardBg(slug: string) {
     return "bg-gradient-to-br from-[#0e2a5f] via-[#2450c4] to-[#0047ab] dark:from-[#101725] dark:via-[#16203a] dark:to-bg-2";
   }
   return "bg-gradient-to-br from-[#101725] to-bg-2";
+}
+
+// 114% tall so the drift never shows an edge as the tile crosses the viewport
+function CoverParallax({ image, alt }: { image: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+
+  if (reduced) {
+    return <img src={assetUrl(image)} alt={alt} className="h-full w-full object-cover object-top" />;
+  }
+  return (
+    <div
+      ref={ref}
+      className="absolute inset-0 overflow-hidden transition-transform duration-700 group-hover:scale-[1.03]"
+    >
+      <motion.img
+        src={assetUrl(image)}
+        alt={alt}
+        style={{ y }}
+        className="h-[114%] w-full object-cover object-top"
+      />
+    </div>
+  );
 }
 
 export function BentoCard({ project }: { project: Project }) {
@@ -56,11 +85,7 @@ export function BentoCard({ project }: { project: Project }) {
             </div>
           </div>
         ) : (
-          <img
-            src={assetUrl(project.image)}
-            alt={project.title}
-            className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
-          />
+          <CoverParallax image={project.image} alt={project.title} />
         )}
       </div>
       <span className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-line bg-white/10 text-lg transition group-hover:rotate-[-45deg] group-hover:bg-accent group-hover:text-bg light:bg-white/80 light:text-light-primary light:group-hover:bg-light-accent light:group-hover:text-white">
@@ -130,11 +155,7 @@ export function ProjectTile({ project }: { project: Project }) {
               </div>
             </div>
           ) : (
-            <img
-              src={assetUrl(project.image)}
-              alt=""
-              className="h-full w-full object-cover object-top transition group-hover:scale-[1.04]"
-            />
+            <CoverParallax image={project.image} alt="" />
           )}
 
           {/*
