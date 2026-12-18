@@ -96,7 +96,7 @@ export function Home() {
 
       <ProcessSection />
 
-      <SectionAmbient tone="lime" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
+      <SectionAmbient tone="neutral" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
         <Reveal>
           <SectionLabel>Capabilities</SectionLabel>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
