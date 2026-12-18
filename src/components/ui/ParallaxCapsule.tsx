@@ -22,6 +22,8 @@ const CONTENT_CLASS = clsx(
   "[&_p.font-mono]:!text-cobalt-200",
   "[&_li]:text-zinc-100",
   "[&_.text-gradient]:from-white [&_.text-gradient]:via-cobalt-200 [&_.text-gradient]:to-cobalt-300",
+  /* Light mode paints the gradient dark for the page; on a panel it has to stay pale */
+  "light:[&_.text-gradient]:!bg-[linear-gradient(135deg,#ffffff,#ccd9f6,#a3bcef)]",
   "[&_span.text-accent]:text-cobalt-200",
   "[&_.font-mono]:text-cobalt-200",
   "[&_p.text-accent]:text-cobalt-200"
