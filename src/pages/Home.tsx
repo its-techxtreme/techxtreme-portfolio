@@ -54,13 +54,14 @@ export function Home() {
       <SectionAmbient tone="cobalt" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
         <Reveal>
           <SectionLabel>Selected work</SectionLabel>
-          <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-            Selected work.
+          <h2 className="text-balance font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
+            Built, shipped,
             <br />
-            <span className="text-gradient">Built, not mocked.</span>
+            <span className="text-gradient">documented.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-muted">
-            Live products, client sites and R&D — each with the details, screenshots and decisions behind it.
+          <p className="mt-4 max-w-2xl text-pretty text-muted">
+            {projects.length} projects — SEO directories, AI platforms, lead-generation sites, browser tools and
+            R&D. Each one opens its full case study: the brief, the stack, the screenshots and what it changed.
           </p>
         </Reveal>
 

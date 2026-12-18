@@ -2,6 +2,7 @@
 import clsx from "clsx";
 import { projects, type ProjectCategory } from "../data/projects";
 import { ProjectTile } from "../components/projects/ProjectCard";
+import { ButtonLink } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
 import { SectionLabel } from "../components/ui/SectionLabel";
 import { Seo } from "../components/seo/Seo";
@@ -25,25 +26,26 @@ export function Work() {
   return (
     <main className="page-shell">
       <Seo
-        title="Work"
+        title="Selected work"
         path="/work"
-        description="Selected work by Atharva Chavan — OutreachOS, Project AP-I, London Museums, WebGram, NookOS and more shipped builds with real screenshots."
+        description="Selected work by Atharva Chavan, web developer & designer — production AI platforms, SEO directories, lead-generation sites and browser tools, each with a full case study and real screenshots."
         image="/assets/og-techxtreme.jpg"
       />
       <Reveal>
         <SectionLabel>Portfolio</SectionLabel>
-        <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
-          Shipped builds.
+        <h1 className="text-balance font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">
+          Real builds,
           <br />
-          <span className="text-gradient">Zero filler.</span>
+          <span className="text-gradient">running in production.</span>
         </h1>
-        <p className="mt-4 max-w-xl text-lg text-muted">
-          Filter by type — every project links to a full case study with real screenshots. Newest work includes
-          OutreachOS, Project AP-I, WebGram and NookOS.
+        <p className="mt-5 max-w-2xl text-pretty text-lg text-muted">
+          {projects.length} projects across SEO directories, AI platforms, lead-generation tools and browser
+          experiments. Each case study carries the brief, the stack, the screenshots and the outcome — filter by
+          type, or open one straight away.
         </p>
       </Reveal>
 
-      <Reveal className="mt-10 flex flex-wrap gap-2 border-t border-line pt-10">
+      <Reveal className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-10">
         {filters.map((f) => (
           <button
             key={f.id}
@@ -59,6 +61,9 @@ export function Work() {
             {f.label}
           </button>
         ))}
+        <span className="ml-auto font-mono text-xs uppercase tracking-widest text-muted" aria-live="polite">
+          {visible.length} / {projects.length} builds
+        </span>
       </Reveal>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -66,6 +71,18 @@ export function Work() {
           <ProjectTile key={p.slug} project={p} />
         ))}
       </div>
+
+      <Reveal className="mt-16 flex flex-wrap items-center gap-4 border-t border-line pt-10">
+        <p className="max-w-sm text-sm text-muted">
+          Got something similar in mind? I take one build at a time and reply to every serious enquiry.
+        </p>
+        <div className="ml-auto flex flex-wrap gap-3">
+          <ButtonLink to="/contact">Start a project →</ButtonLink>
+          <ButtonLink to="/about" variant="ghost">
+            How I work →
+          </ButtonLink>
+        </div>
+      </Reveal>
     </main>
   );
 }
