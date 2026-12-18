@@ -50,7 +50,7 @@ export function Home() {
       <AuthorHero />
       <HorizonStrip />
 
-      <SectionAmbient tone="cyan" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
+      <SectionAmbient tone="cobalt" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
         <Reveal>
           <SectionLabel>Selected work</SectionLabel>
           <h2 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-tight tracking-tight">

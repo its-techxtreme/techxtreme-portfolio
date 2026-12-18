@@ -67,7 +67,7 @@ export function Navbar() {
       >
         <Link
           to="/"
-          className="rounded-full bg-accent px-3.5 py-2 font-display text-sm font-bold text-bg shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)] dark:bg-accent dark:text-bg light:bg-light-accent light:text-light-bg"
+          className="rounded-full bg-accent px-3.5 py-2 font-display text-sm font-bold text-bg shadow-[0_0_20px_-4px_rgba(36,80,196,0.5)] dark:bg-accent dark:text-bg light:bg-light-accent light:text-light-bg"
           onClick={() => setMenuOpen(false)}
         >
           AC
@@ -142,7 +142,7 @@ export function Navbar() {
               ))}
               <Link
                 to="/contact"
-                className="inline-flex rounded-full bg-gradient-to-br from-accent to-cyan-600 px-6 py-3.5 text-sm font-bold text-bg dark:from-accent dark:to-cyan-600 dark:text-bg light:from-light-accent light:to-light-accent-2 light:text-light-bg"
+                className="inline-flex rounded-full bg-gradient-to-br from-accent to-accent-2 px-6 py-3.5 text-sm font-bold text-bg dark:from-accent dark:to-accent-2 dark:text-bg light:from-light-accent light:to-light-accent-2 light:text-light-bg"
                 onClick={() => setMenuOpen(false)}
               >
                 Get in touch →

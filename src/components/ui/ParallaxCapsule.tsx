@@ -19,12 +19,12 @@ const CONTENT_CLASS = clsx(
   "relative z-10",
   "[&_h1]:!text-white [&_h2]:!text-white [&_h3]:!text-white",
   "[&_p]:!text-zinc-100",
-  "[&_p.font-mono]:!text-cyan-200",
+  "[&_p.font-mono]:!text-cobalt-200",
   "[&_li]:text-zinc-100",
-  "[&_.text-gradient]:from-white [&_.text-gradient]:via-cyan-200 [&_.text-gradient]:to-cyan-300",
-  "[&_span.text-accent]:text-cyan-200",
-  "[&_.font-mono]:text-cyan-200",
-  "[&_p.text-accent]:text-cyan-200"
+  "[&_.text-gradient]:from-white [&_.text-gradient]:via-cobalt-200 [&_.text-gradient]:to-cobalt-300",
+  "[&_span.text-accent]:text-cobalt-200",
+  "[&_.font-mono]:text-cobalt-200",
+  "[&_p.text-accent]:text-cobalt-200"
 );
 
 export function ParallaxCapsule({ image, children, className }: Props) {

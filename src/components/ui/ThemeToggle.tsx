@@ -14,7 +14,7 @@ export function ThemeToggle() {
       whileTap={{ scale: 0.95 }}
     >
       <motion.div
-        className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-sm shadow-[0_2px_8px_rgba(34,211,238,0.25)] dark:from-accent dark:to-accent-2 light:from-light-accent light:to-light-accent-2"
+        className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-sm shadow-[0_2px_8px_rgba(36,80,196,0.25)] dark:from-accent dark:to-accent-2 light:from-light-accent light:to-light-accent-2"
         animate={{
           x: isDark ? 0 : 28,
         }}
