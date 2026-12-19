@@ -174,7 +174,7 @@ export const projects: Project[] = [
       { value: "8", label: "UI modules" },
       { value: "24/7", label: "Automation" },
     ],
-    gallery: Array.from({ length: 8 }, (_, i) => `/assets/pla/pla-${i + 1}.png`),
+    gallery: ["/assets/pla/pla-2.webp", "/assets/pla/pla-3.webp", "/assets/pla/pla-5.webp"],
     techScope: [
       "Multi-model orchestration (Perplexity, DeepSeek, Gemini, Claude, Groq)",
       "Semantic search across 2,600+ market records",

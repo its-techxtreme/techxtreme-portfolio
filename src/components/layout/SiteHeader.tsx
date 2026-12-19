@@ -189,7 +189,6 @@ export function SiteHeader() {
             <div className="flex min-w-0 items-center">
               <Link
                 to="/"
-                aria-label="AC Atharva Chavan — home"
                 className="group flex shrink-0 items-center gap-2.5"
                 onClick={() => trackCta("Brand mark", pathname, "/")}
               >
