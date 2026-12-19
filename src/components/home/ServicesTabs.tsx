@@ -52,7 +52,7 @@ export function ServicesTabs() {
               "rounded-full border px-5 py-2.5 text-sm font-semibold transition",
               active === t.id
                 ? "border-accent bg-accent text-bg"
-                : "border-line text-muted hover:border-accent/40 hover:text-zinc-100 dark:hover:border-accent dark:hover:text-zinc-100 light:border-light-line light:bg-white light:text-light-primary light:hover:border-light-accent light:hover:bg-[#f7f4ef] light:hover:text-light-accent",
+                : "border-line text-muted hover:border-accent/40 hover:text-ink light:bg-white light:hover:bg-[#f7f4ef]",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent light:focus-visible:outline-light-accent"
             )}
           >
@@ -74,7 +74,7 @@ export function ServicesTabs() {
           <ul className="border-t border-line">
             {panel.items.map((item) => (
               <li key={item.title} className="border-b border-line py-5">
-                <strong className="block font-semibold text-zinc-100 light:text-light-primary">{item.title}</strong>
+                <strong className="block font-semibold text-ink">{item.title}</strong>
                 <span className="mt-1 block text-sm text-muted">{item.desc}</span>
               </li>
             ))}

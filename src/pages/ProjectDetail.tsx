@@ -49,7 +49,7 @@ export function ProjectDetail() {
             id="project-switcher"
             value={project.slug}
             onChange={(e) => navigate(`/work/${e.target.value}`)}
-            className="mt-2 w-full rounded-xl border border-line bg-bg-2 px-4 py-3 text-sm font-semibold text-zinc-100 outline-none focus:border-accent lg:hidden light:text-light-primary"
+            className="mt-2 w-full rounded-xl border border-line bg-bg-2 px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-accent lg:hidden"
           >
             {projects.map((p) => (
               <option key={p.slug} value={p.slug}>
@@ -118,7 +118,7 @@ export function ProjectDetail() {
           </Reveal>
 
           <Reveal className="mt-8">
-            <h2 className="font-display text-xl font-bold text-zinc-200 light:text-light-primary">The project</h2>
+            <h2 className="font-display text-xl font-bold text-ink">The project</h2>
             <CaseStudyBlocks paragraphs={project.caseStudy} />
           </Reveal>
 

@@ -55,7 +55,7 @@ export function TestimonialStage({ items }: { items: Testimonial[] }) {
           {items.map((t, i) => (
             <motion.p
               key={t.name}
-              className="[grid-area:1/1] font-display text-lg font-light leading-relaxed text-zinc-100 sm:text-xl light:text-light-primary"
+              className="[grid-area:1/1] font-display text-lg leading-relaxed font-light text-ink sm:text-xl"
               initial={false}
               animate={{
                 opacity: i === index ? 1 : 0,

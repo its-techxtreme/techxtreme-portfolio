@@ -52,44 +52,46 @@
 
   :root,
   html.dark {
-    --theme-bg: var(--paper-950);
-    --theme-bg-2: var(--paper-900);
-    --theme-bg-3: var(--paper-850);
-    --theme-line: rgba(163, 188, 239, 0.1);
-    --theme-muted: var(--paper-500);
+    /* Near-black with a cool cast, so shadows roll off like a graded still */
+    --theme-bg: #05070b;
+    --theme-bg-2: #0a0e14;
+    --theme-bg-3: #11161e;
+    --theme-line: rgba(150, 180, 240, 0.13);
+    --theme-muted: #8a94a2;
     --theme-accent: var(--cobalt-400);
     --theme-accent-2: var(--cobalt-300);
     --theme-hot: #f472b6;
     --theme-lime: #a3e635;
-    --theme-text: var(--paper-50);
-    --theme-text-soft: var(--paper-200);
-    --theme-surface-hover: rgba(163, 188, 239, 0.06);
-    --theme-surface-active: rgba(163, 188, 239, 0.1);
-    --theme-shadow: rgba(2, 6, 16, 0.6);
-    --theme-glass: rgba(163, 188, 239, 0.04);
-    --theme-glass-card: rgba(163, 188, 239, 0.06);
+    --theme-text: #f4f6f9;
+    --theme-text-soft: #c6ced9;
+    --theme-surface-hover: rgba(150, 180, 240, 0.07);
+    --theme-surface-active: rgba(150, 180, 240, 0.12);
+    --theme-shadow: rgba(0, 0, 0, 0.72);
+    --theme-glass: rgba(150, 180, 240, 0.05);
+    --theme-glass-card: rgba(150, 180, 240, 0.08);
   }
 
   html.light {
-    --theme-bg: var(--paper-100);
-    --theme-bg-2: var(--paper-50);
-    --theme-bg-3: var(--warm-50);
+    /* Warm bone paper rather than flat grey — the luxury half of the pair */
+    --theme-bg: #f4f2ee;
+    --theme-bg-2: #fbfaf8;
+    --theme-bg-3: #f7f4ef;
     --theme-peach: var(--warm-200);
     --theme-cream: var(--warm-50);
     --theme-card-fade: var(--paper-950);
-    --theme-line: rgba(26, 30, 35, 0.12);
-    --theme-muted: var(--paper-600);
+    --theme-line: rgba(30, 32, 36, 0.1);
+    --theme-muted: #5e646c;
     --theme-accent: var(--cobalt-700);
     --theme-accent-2: var(--cobalt-600);
     --theme-hot: #c97b8f;
     --theme-lime: #4a8f3a;
-    --theme-text: var(--paper-950);
-    --theme-text-soft: var(--paper-700);
-    --theme-surface-hover: rgba(0, 71, 171, 0.06);
-    --theme-surface-active: rgba(0, 71, 171, 0.1);
-    --theme-shadow: rgba(14, 17, 20, 0.1);
-    --theme-glass: rgba(250, 251, 251, 0.88);
-    --theme-glass-card: rgba(255, 255, 255, 0.92);
+    --theme-text: #15171b;
+    --theme-text-soft: #464c54;
+    --theme-surface-hover: rgba(0, 71, 171, 0.05);
+    --theme-surface-active: rgba(0, 71, 171, 0.09);
+    --theme-shadow: rgba(46, 38, 26, 0.1);
+    --theme-glass: rgba(251, 250, 247, 0.85);
+    --theme-glass-card: rgba(255, 255, 255, 0.9);
   }
   
   html {
@@ -234,10 +236,24 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 9998;
-  opacity: 0.035;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 html.light body::before {
-  opacity: 0.02;
+  opacity: 0.03;
+}
+
+/* Dark mode gets a soft vignette so the frame reads like a graded still */
+html.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(
+    ellipse 130% 110% at 50% 40%,
+    transparent 62%,
+    rgba(0, 0, 0, 0.38)
+  );
 }
