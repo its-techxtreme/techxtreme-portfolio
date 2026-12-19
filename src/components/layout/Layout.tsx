@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useLenis } from "../../hooks/useLenis";
 import { Footer } from "./Footer";
-import { Navbar } from "./Navbar";
+import { SiteHeader } from "./SiteHeader";
 import { ScrollProgress } from "./ScrollProgress";
 import { SiteJsonLd } from "../seo/Seo";
 
@@ -19,7 +19,7 @@ export function Layout() {
       <SiteJsonLd />
       <ScrollProgress />
       <div className="pointer-events-none fixed inset-0 z-0 grid-bg" aria-hidden />
-      {pathname !== "/" && <Navbar />}
+      <SiteHeader />
       <div className="relative min-w-0 overflow-x-hidden">
         <Outlet />
       </div>

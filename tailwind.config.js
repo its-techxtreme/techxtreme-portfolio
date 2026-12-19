@@ -47,6 +47,8 @@ export default {
         "bg-3": "var(--theme-bg-3)",
         line: "var(--theme-line)",
         muted: "var(--theme-muted)",
+        ink: "var(--theme-text)",
+        "ink-soft": "var(--theme-text-soft)",
         accent: "var(--theme-accent)",
         "accent-2": "var(--theme-accent-2)",
         hot: "var(--theme-hot)",

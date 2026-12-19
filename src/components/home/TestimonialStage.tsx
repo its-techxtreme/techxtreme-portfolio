@@ -37,8 +37,6 @@ export function TestimonialStage({ items }: { items: Testimonial[] }) {
     return () => window.clearInterval(timer);
   }, [reduced, paused, items.length]);
 
-  const active = items[index];
-
   return (
     <div
       className="rounded-card border border-line bg-bg-2"
