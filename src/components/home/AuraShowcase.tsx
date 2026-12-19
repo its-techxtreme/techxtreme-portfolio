@@ -6,32 +6,32 @@ import { SectionLabel } from "../ui/SectionLabel";
 
 const panels = [
   {
-    src: "/assets/projects/aura-dashboard-hero.png",
+    src: "/assets/projects/aura-dashboard-hero.webp",
     label: "Command terminal",
     placement: "md:col-span-7 md:row-span-2 md:col-start-1 md:row-start-1",
     minH: "min-h-[320px] md:min-h-0 md:h-full",
   },
   {
-    src: "/assets/aura/neural-map.png",
+    src: "/assets/aura/neural-map.webp",
     label: "Neural map",
     placement: "md:col-span-5 md:col-start-8 md:row-start-1",
     minH: "min-h-[220px]",
   },
   {
-    src: "/assets/aura/memory-archive.png",
+    src: "/assets/aura/memory-archive.webp",
     label: "Memory archive",
     placement: "md:col-span-5 md:col-start-8 md:row-start-2",
     minH: "min-h-[220px]",
   },
   {
-    src: "/assets/projects/aura-mascot.png",
+    src: "/assets/projects/aura-mascot.webp",
     label: "Aura persona",
     placement: "md:col-span-6 md:col-start-1 md:row-start-3",
     minH: "min-h-[300px]",
     objectPos: "object-center",
   },
   {
-    src: "/assets/aura/system-settings.png",
+    src: "/assets/aura/system-settings.webp",
     label: "System core",
     placement: "md:col-span-6 md:col-start-7 md:row-start-3",
     minH: "min-h-[300px]",

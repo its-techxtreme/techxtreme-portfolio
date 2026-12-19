@@ -73,7 +73,7 @@ export function About() {
 
       <Reveal className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
         <img
-          src={assetUrl("/assets/workspace.jpg")}
+          src={assetUrl("/assets/workspace.webp")}
           alt="Workspace"
           className="rounded-card border border-line"
         />

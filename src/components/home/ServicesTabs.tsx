@@ -7,7 +7,7 @@ const tabs = [
   {
     id: "web",
     label: "Websites",
-    image: "/assets/projects/londonmuseums-featured.png",
+    image: "/assets/projects/londonmuseums-featured.webp",
     items: [
       { title: "Niche directories that rank", desc: "Proven organic traffic without paid ads — structure, schema, and content at scale." },
       { title: "Service & lead-gen sites", desc: "Trust-heavy layouts, case studies, booking flows — built to close." },
@@ -17,7 +17,7 @@ const tabs = [
   {
     id: "ai",
     label: "AI Systems",
-    image: "/assets/pla/pla-3.png",
+    image: "/assets/pla/pla-3.webp",
     items: [
       { title: "Multi-model research engines", desc: "Perplexity, DeepSeek, Gemini, Claude, Groq — orchestrated in one UI." },
       { title: "Semantic search over your data", desc: "Natural language queries across thousands of records." },
@@ -27,7 +27,7 @@ const tabs = [
   {
     id: "auto",
     label: "Automation",
-    image: "/assets/pla/pla-5.png",
+    image: "/assets/pla/pla-5.webp",
     items: [
       { title: "n8n workflow pipelines", desc: "Import, research, price updates — hands-off operations." },
       { title: "API integrations", desc: "Polymarket, Firebase, custom REST — wired end-to-end." },

@@ -166,7 +166,7 @@ export function ProjectDetail() {
                 />
                 <div className="relative z-10 flex flex-col items-center text-center md:flex-row md:items-center md:gap-10 md:text-left">
                   <img
-                    src={assetUrl("/assets/projects/jee-notes-wallah-logo.jpg")}
+                    src={assetUrl("/assets/projects/jee-notes-wallah-logo.webp")}
                     alt="JEE Notes Wallah logo"
                     className="w-40 shrink-0 drop-shadow-[0_0_30px_rgba(36,80,196,0.3)] md:w-48"
                   />
