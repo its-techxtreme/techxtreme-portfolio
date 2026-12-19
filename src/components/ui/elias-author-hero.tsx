@@ -1446,7 +1446,7 @@ const FeaturedBook = () => {
       <m.button
         type='button'
         aria-expanded={open}
-        aria-label={`${open ? BOOK_CARD.close : BOOK_CARD.open} ${book.title}`}
+        aria-label={`${open ? BOOK_CARD.close : BOOK_CARD.open} ${book.title} — ${book.text} — ${NAME.first} ${NAME.last}`.trim()}
         className='ea-book-frame block w-full overflow-hidden'
         initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
         animate={started ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
