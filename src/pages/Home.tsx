@@ -1,7 +1,7 @@
 ﻿import { projects } from "../data/projects";
 import { AuraShowcase } from "../components/home/AuraShowcase";
 import { CtaBand } from "../components/home/CtaBand";
-import { AuthorHero } from "../components/home/AuthorHero";
+import { Hero } from "../components/home/Hero";
 import { HorizonStrip } from "../components/home/HorizonStrip";
 import { ProcessSection } from "../components/home/ProcessSection";
 import { ServicesTabs } from "../components/home/ServicesTabs";
@@ -48,7 +48,7 @@ export function Home() {
         image="/assets/og-techxtreme.jpg"
         jsonLd={projectsItemListJsonLd()}
       />
-      <AuthorHero />
+      <Hero />
       <HorizonStrip />
 
       <SectionAmbient tone="cobalt" className="mx-auto max-w-site px-4 py-20 sm:px-6 md:px-12 md:py-24">
